@@ -1,0 +1,316 @@
+/* From Uiverse.io by kennyotsu */
+.tilt-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  transition: 200ms;
+}
+
+.tilt-container:active {
+  transform: scale(0.98);
+}
+
+.tilt-card {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: 20px;
+  transition: 700ms;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+/* Added corner pseudo-elements for hover effect */
+.tilt-card::before,
+.tilt-card::after {
+  position: absolute;
+  content: "";
+  width: 20%;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.3) 0%, rgba(20, 184, 166, 0.2) 100%);
+  transition: all 0.5s;
+  z-index: 10;
+}
+
+.tilt-card::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 20px 0 100%;
+}
+
+.tilt-card::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 20px;
+}
+
+.tilt-container:hover .tilt-card::before,
+.tilt-container:hover .tilt-card::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  transition: all 0.5s;
+}
+
+/* Show hover text on after pseudo-element */
+.tilt-container:hover .tilt-card::after {
+  content: attr(data-hover-text);
+  color: white;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Glow effect on hover */
+.tilt-card-glow {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.15) 0%, rgba(20, 184, 166, 0.05) 100%);
+  filter: blur(2rem);
+  opacity: 0%;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: -1;
+  transition: 200ms;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.tilt-container:hover .tilt-card-glow {
+  opacity: 60%;
+}
+
+.tilt-canvas {
+  perspective: 800px;
+  inset: 0;
+  z-index: 200;
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  gap: 0px 0px;
+  grid-template-areas:
+    "tr-1 tr-2 tr-3 tr-4 tr-5"
+    "tr-6 tr-7 tr-8 tr-9 tr-10"
+    "tr-11 tr-12 tr-13 tr-14 tr-15"
+    "tr-16 tr-17 tr-18 tr-19 tr-20"
+    "tr-21 tr-22 tr-23 tr-24 tr-25";
+  border-radius: 20px;
+}
+
+.tilt-tracker {
+  position: absolute;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.tilt-tracker:hover {
+  cursor: pointer;
+}
+
+.tilt-tracker:hover ~ .tilt-card {
+  transition: 300ms;
+  filter: brightness(1.1);
+}
+
+.tr-1 {
+  grid-area: tr-1;
+}
+.tr-2 {
+  grid-area: tr-2;
+}
+.tr-3 {
+  grid-area: tr-3;
+}
+.tr-4 {
+  grid-area: tr-4;
+}
+.tr-5 {
+  grid-area: tr-5;
+}
+.tr-6 {
+  grid-area: tr-6;
+}
+.tr-7 {
+  grid-area: tr-7;
+}
+.tr-8 {
+  grid-area: tr-8;
+}
+.tr-9 {
+  grid-area: tr-9;
+}
+.tr-10 {
+  grid-area: tr-10;
+}
+.tr-11 {
+  grid-area: tr-11;
+}
+.tr-12 {
+  grid-area: tr-12;
+}
+.tr-13 {
+  grid-area: tr-13;
+}
+.tr-14 {
+  grid-area: tr-14;
+}
+.tr-15 {
+  grid-area: tr-15;
+}
+.tr-16 {
+  grid-area: tr-16;
+}
+.tr-17 {
+  grid-area: tr-17;
+}
+.tr-18 {
+  grid-area: tr-18;
+}
+.tr-19 {
+  grid-area: tr-19;
+}
+.tr-20 {
+  grid-area: tr-20;
+}
+.tr-21 {
+  grid-area: tr-21;
+}
+.tr-22 {
+  grid-area: tr-22;
+}
+.tr-23 {
+  grid-area: tr-23;
+}
+.tr-24 {
+  grid-area: tr-24;
+}
+.tr-25 {
+  grid-area: tr-25;
+}
+
+.tr-1:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(20deg) rotateY(-10deg) rotateZ(0deg);
+}
+.tr-2:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(20deg) rotateY(-5deg) rotateZ(0deg);
+}
+.tr-3:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg);
+}
+.tr-4:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(20deg) rotateY(5deg) rotateZ(0deg);
+}
+.tr-5:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(20deg) rotateY(10deg) rotateZ(0deg);
+}
+.tr-6:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(10deg) rotateY(-10deg) rotateZ(0deg);
+}
+.tr-7:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(10deg) rotateY(-5deg) rotateZ(0deg);
+}
+.tr-8:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(10deg) rotateY(0deg) rotateZ(0deg);
+}
+.tr-9:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(10deg) rotateY(5deg) rotateZ(0deg);
+}
+.tr-10:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(10deg) rotateY(10deg) rotateZ(0deg);
+}
+.tr-11:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(0deg) rotateY(-10deg) rotateZ(0deg);
+}
+.tr-12:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(0deg) rotateY(-5deg) rotateZ(0deg);
+}
+.tr-13:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+}
+.tr-14:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(0deg) rotateY(5deg) rotateZ(0deg);
+}
+.tr-15:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(0deg) rotateY(10deg) rotateZ(0deg);
+}
+.tr-16:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-10deg) rotateY(-10deg) rotateZ(0deg);
+}
+.tr-17:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-10deg) rotateY(-5deg) rotateZ(0deg);
+}
+.tr-18:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-10deg) rotateY(0deg) rotateZ(0deg);
+}
+.tr-19:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-10deg) rotateY(5deg) rotateZ(0deg);
+}
+.tr-20:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-10deg) rotateY(10deg) rotateZ(0deg);
+}
+.tr-21:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-20deg) rotateY(-10deg) rotateZ(0deg);
+}
+.tr-22:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-20deg) rotateY(-5deg) rotateZ(0deg);
+}
+.tr-23:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-20deg) rotateY(0deg) rotateZ(0deg);
+}
+.tr-24:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-20deg) rotateY(5deg) rotateZ(0deg);
+}
+.tr-25:hover ~ .tilt-card {
+  transition: 125ms ease-in-out;
+  transform: rotateX(-20deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
